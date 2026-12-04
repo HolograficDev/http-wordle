@@ -1,0 +1,21 @@
+#!/bin/sh
+# Запрещает сливать ветки с несвязанной историей — то есть server и client (и любые
+# ветки, созданные от них) друг с другом. Слияния внутри одной линии истории
+# (например, feature/... в server) разрешены.
+
+# Какие коммиты сливаются. При обычном "git merge" git кладёт их в переменные
+# GITHEAD_<хеш>; при "git merge --no-commit" + "git commit" они лежат в MERGE_HEAD.
+heads=$(env | sed -n 's/^GITHEAD_\([0-9a-f]\{40,64\}\)=.*/\1/p')
+if [ -z "$heads" ]; then
+    heads=$(git rev-parse --verify --quiet MERGE_HEAD)
+fi
+
+for h in $heads; do
+    # Нет общего предка у текущей ветки и сливаемого коммита -> истории не связаны.
+    if ! git merge-base HEAD "$h" >/dev/null 2>&1; then
+        echo "ОШИБКА: эти ветки нельзя сливать: у них нет общей истории (server и client разделены намеренно)." >&2
+        echo "Слияние отменено. Верните состояние командой: git merge --abort  (или git reset --hard HEAD)" >&2
+        exit 1
+    fi
+done
+exit 0

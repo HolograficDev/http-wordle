@@ -1,0 +1,31 @@
+# Qt Creator
+*.pro.user
+*.pro.user.*
+*.autosave
+.qtcreator/
+CMakeLists.txt.user*
+
+# Каталоги сборки
+build/
+build-*/
+*-build-*/
+Debug/
+Release/
+
+# Артефакты компиляции
+*.o
+*.obj
+*.exe
+*.moc
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+Makefile*
+.qmake.stash
+
+# Редакторы / ОС
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
