@@ -1,51 +1,68 @@
-# First Level Heading
+Как работать с репозиторием WORDLE (клиентская часть)
 
-Paragraph.
+Репозиторий: https://github.com/HolograficDev/http-wordle
+Твоя ветка: client. Серверная ветка server — это отдельный проект, её не трогаем и никогда с твоей веткой не сливаем.
 
-## Second Level Heading
+Один раз, подготовка
 
-Paragraph.
+Зарегистрируйся на github.com и пришли свой ник владельцу репозитория. Он добавит тебя, а ты примешь приглашение (оно придёт на почту или будет на github.com/HolograficDev/http-wordle/invitations).
+Установи Git for Windows (https://git-scm.com/download/win, все настройки по умолчанию). Открой PowerShell и выполни:
+git --version
+git config --global user.name "Твоё Имя"
+git config --global user.email "почта@от-github.com"
+Скачай только свою ветку в новую папку:
+git clone -b client --single-branch https://github.com/HolograficDev/http-wordle.git wordle-client
+cd wordle-client
 
-- bullet
-+ other bullet
-* another bullet
-    * child bullet
+При первом обращении откроется браузер для входа в GitHub, войди и разреши доступ.
 
-1. ordered
-2. next ordered
+Включи защиту от случайного слияния веток (обязательно):
+git config core.hooksPath .githooks
+Проверь: команда git branch должна показать * client.
 
-### Third Level Heading
+Первый раз: добавь свой проект
 
-Some *italic* and **bold** text and `inline code`.
+Создай или скопируй проект WPF (решение Visual Studio) внутрь папки wordle-client.
+До первого коммита открой файл .gitignore в этой папке и добавь в конец строки:
+bin/
+obj/
+*.user
 
-An empty line starts a new paragraph.
+Без этого в репозиторий попадут папки сборки.
 
-Use two spaces at the end  
-to force a line break.
+Сохрани и отправь:
+git add .
+git status
+git commit -m "Клиент: начальный проект WPF"
+git push
 
-A horizontal ruler follows:
+Команда git status перед коммитом покажет, что именно уйдёт: папок bin и obj там быть не должно.
 
----
+Каждый день
 
-Add links inline like [this link to the Qt homepage](https://www.qt.io),
-or with a reference like [this other link to the Qt homepage][1].
+git pull                     # забрать свежее с GitHub
+  ...работаешь в Visual Studio...
+git status                   # что изменилось
+git add .                    # подготовить изменения
+git commit -m "Что сделано"  # сохранить, сообщение коротко и по делу
+git push                     # отправить на GitHub
 
-    Add code blocks with
-    four spaces at the front.
+Удобное правило: git pull в начале работы, git commit и git push в конце.
 
-> A blockquote
-> starts with >
->
-> and has the same paragraph rules as normal text.
+Правила
 
-First Level Heading in Alternate Style
-======================================
+Работаешь только на ветке client. Не переключайся на server и не делай git merge server.
+Не используй --no-verify и git push --force.
+Если Visual Studio предлагает создать ветку или слить ветки, отказывайся. Встроенной панелью Git пользоваться можно, но проверяй, что внизу окна написано client.
 
-Paragraph.
+Если что-то пошло не так
 
-Second Level Heading in Alternate Style
----------------------------------------
+rejected или failed to push: на GitHub есть изменения, которых нет у тебя. Выполни git pull, затем снова git push.
+fatal: not a git repository: ты не в папке wordle-client. Перейди в неё командой cd.
+В терминале появилось «ОШИБКА: эти ветки нельзя сливать»: ты пытался слить server и client. Верни всё командой git merge --abort и ничего не сливай.
+Не получается войти в GitHub: войди в аккаунт в браузере и повтори git push.
+Остальное можно посмотреть в файле docs/GIT_GUIDE.md в ветке server, раздел «Частые проблемы».
 
-Paragraph.
+Подключение к серверу
 
-[1]: https://www.qt.io
+Сервер слушает HTTP по порту 8080 (его можно изменить в окне сервера). Если сервер запущен на твоём компьютере, адрес http://localhost:8080, если на чужом, то http://IP-ТОГО-КОМПЬЮТЕРА:8080. Формат запросов и ответов (спецификацию API) пришлёт автор сервера отдельным файлом.
