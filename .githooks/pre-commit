@@ -1,0 +1,4 @@
+#!/bin/sh
+# При завершении слияния командой "git commit" git вызывает pre-commit, а не pre-merge-commit.
+# Поэтому используем ту же проверку (дублировать код не нужно).
+exec "$(dirname "$0")/pre-merge-commit"
