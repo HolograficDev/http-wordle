@@ -1,31 +1,26 @@
-# Qt Creator
-*.pro.user
-*.pro.user.*
-*.autosave
-.qtcreator/
-CMakeLists.txt.user*
+# Сборка
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bin/
+obj/
 
-# Каталоги сборки
-build/
-build-*/
-*-build-*/
-Debug/
-Release/
-
-# Артефакты компиляции
-*.o
-*.obj
-*.exe
-*.moc
-moc_*.cpp
-ui_*.h
-qrc_*.cpp
-Makefile*
-.qmake.stash
-
-# Редакторы / ОС
+# Visual Studio
 .vs/
-.vscode/
-.idea/
+*.user
+*.suo
+*.cache
+*.sln.docstates
+
+# NuGet
+packages/
+*.nupkg
+
+# Тесты
+TestResults/
+BuildLog.*
+
+# OS
 .DS_Store
 Thumbs.db

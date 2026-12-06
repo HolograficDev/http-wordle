@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Wordle/Wordle.csproj" />
+  <Project Path="WordleClient.Tests/WordleClient.Tests.csproj" Id="c306f149-76b7-418b-b5f3-082d941e5d9c" />
+</Solution>
