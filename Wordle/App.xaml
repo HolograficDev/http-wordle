@@ -1,9 +1,8 @@
 ﻿<Application x:Class="Wordle.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:Wordle"
-             StartupUri="MainWindow.xaml">
+             Startup="Application_Startup"
+             ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
-         
     </Application.Resources>
 </Application>

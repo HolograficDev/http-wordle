@@ -6,10 +6,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using WordliClient.Logic;
-using WordliClient.Network;
+using WordleClient.Logic;
+using WordleClient.Network;
 
-namespace WordliClient
+namespace WordleClient
 {
     public partial class MainWindow : Window
     {
@@ -27,32 +27,45 @@ namespace WordliClient
 
         private bool _isSubmitting;
 
-        public MainWindow()
+        private string _serverHost;
+        private int _serverPort;
+
+        public MainWindow(string host = "127.0.0.1", int port = 8080)
         {
             InitializeComponent();
+            Closing += MainWindow_Closing;
+            _serverHost = host;
+            _serverPort = port;
             BuildBoard();
             BuildKeyboard();
-
-            // Обработчик закрытия окна
-            Closing += MainWindow_Closing;
-
             _ = ConnectAndStartGameAsync();
         }
 
         private async void MainWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
         {
-            // Удаляем текущую игру при закрытии приложения
+            // Отменяем стандартное закрытие — мы сами завершим приложение после очистки
+            e.Cancel = true;
+
+            // 1. Удаляем игру на сервере (с таймаутом, чтобы не висеть вечно)
             if (_api != null && !string.IsNullOrEmpty(_gameId))
             {
                 try
                 {
-                    await _api.DeleteGameAsync(_gameId);
+                    using var cts = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(3));
+                    var deleteTask = _api.DeleteGameAsync(_gameId);
+                    await Task.WhenAny(deleteTask, Task.Delay(3000, cts.Token));
                 }
-                catch { /* игнорируем */ }
+                catch
+                {
+                    // Игнорируем — сервер мог уже быть недоступен
+                }
             }
 
-            // Закрываем сокет
+            // 2. Закрываем сокет
             _api?.Dispose();
+
+            // 3. Явно завершаем приложение
+            Application.Current.Shutdown();
         }
 
         #region Подключение к серверу
@@ -61,13 +74,13 @@ namespace WordliClient
         {
             try
             {
-                _api = new WordleApiClient("127.0.0.1", 8080);
+                _api = new WordleApiClient(_serverHost, _serverPort);
                 var game = await _api.StartGameAsync();
 
                 _gameId = game.Id;
                 _session = new GameSession(game.WordLength, game.MaxAttempts);
 
-                Title = $"WORDLI — игра {_gameId[..Math.Min(4, _gameId.Length)]}";
+                Title = $"Wordle — игра {_gameId[..Math.Min(4, _gameId.Length)]}";
             }
             catch (Exception ex)
             {
@@ -237,7 +250,7 @@ namespace WordliClient
                 if (game.Status == "won")
                 {
                     await Task.Delay(1600);
-                    MessageBox.Show($"Победа! Слово: {game.Secret}", "Wordli",
+                    MessageBox.Show($"Победа! Слово: {game.Secret}", "Wordle",
                         MessageBoxButton.OK, MessageBoxImage.Information);
                     await NewGameAsync();
                 }
@@ -245,7 +258,7 @@ namespace WordliClient
                 {
                     await Task.Delay(1600);
                     MessageBox.Show($"Попытки закончились. Слово: {game.Secret}",
-                        "Wordli", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        "Wordle", MessageBoxButton.OK, MessageBoxImage.Warning);
                     await NewGameAsync();
                 }
             }
@@ -264,7 +277,7 @@ namespace WordliClient
             {
                 MessageBox.Show(ex.Code == "game_not_found"
                     ? "Партия устарела. Начинаем новую."
-                    : "Игра уже закончена.", "Wordli");
+                    : "Игра уже закончена.", "Wordle");
                 await NewGameAsync();
             }
             catch (TimeoutException)
@@ -447,7 +460,7 @@ namespace WordliClient
                 _gameId = game.Id;
                 _session = new GameSession(game.WordLength, game.MaxAttempts);
 
-                Title = $"WORDLI — игра {_gameId[..Math.Min(4, _gameId.Length)]}";
+                Title = $"Wordle — игра {_gameId[..Math.Min(4, _gameId.Length)]}";
             }
             catch (Exception ex)
             {
@@ -457,7 +470,7 @@ namespace WordliClient
 
         private void ShowToast(string message)
         {
-            MessageBox.Show(message, "Wordli", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(message, "Wordle", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         #endregion

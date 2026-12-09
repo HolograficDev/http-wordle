@@ -1,7 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using WordliClient.Logic;
+using WordleClient.Logic;
 
-namespace WordliClient.Tests
+namespace WordleClient.Tests
 {
     [TestClass]
     public class GameSessionTests

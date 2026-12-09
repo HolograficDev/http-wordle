@@ -1,0 +1,93 @@
+﻿<Window x:Class="wordleClient.ConnectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Подключение к серверу Wordle" 
+        Height="260" Width="520"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="5,0,5,0"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style x:Key="InputStyle" TargetType="TextBox">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="5,0,10,0"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="20,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="5,0,5,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#1E1E1E" Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="15"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" 
+                   Text="Настройки подключения"
+                   Margin="5,0,10,0"
+                   FontSize="18" FontWeight="Bold"
+                   Foreground="White"/>
+
+        <!-- Поле IP -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Адрес сервера:" 
+                       Style="{StaticResource LabelStyle}" Foreground="#CCCCCC"/>
+            <TextBox Grid.Column="1" x:Name="HostBox" 
+                     Style="{StaticResource InputStyle}"
+                     ToolTip="IP-адрес или имя хоста (например, 127.0.0.1 или localhost)"/>
+        </Grid>
+
+        <!-- Поле порта -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Порт:" 
+                       Style="{StaticResource LabelStyle}" Foreground="#CCCCCC"/>
+            <TextBox Grid.Column="1" x:Name="PortBox" 
+                     Style="{StaticResource InputStyle}"
+                     PreviewTextInput="PortBox_PreviewTextInput"
+                     ToolTip="Порт сервера (1–65535)"/>
+        </Grid>
+
+        <!-- Статус подключения -->
+        <TextBlock Grid.Row="5" x:Name="StatusText"
+                   Foreground="#FF6B6B" FontSize="12"
+                   VerticalAlignment="Bottom"/>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="6" Orientation="Horizontal" 
+                    HorizontalAlignment="Right">
+            <Button x:Name="ConnectBtn" Content="Подключиться"
+                    Style="{StaticResource ButtonStyle}"
+                    Background="#6AAA64" Foreground="White"
+                    Click="Connect_Click"/>
+            <Button Content="Отмена"
+                    Style="{StaticResource ButtonStyle}"
+                    Background="#818384" Foreground="White"
+                    Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

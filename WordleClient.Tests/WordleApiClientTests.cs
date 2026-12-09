@@ -1,8 +1,8 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using WordliClient.Network;
+using WordleClient.Network;
 using System.Threading.Tasks;
 
-namespace WordliClient.Tests
+namespace WordleClient.Tests
 {
     [TestClass]
     public class WordleApiClientTests

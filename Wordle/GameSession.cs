@@ -1,4 +1,4 @@
-﻿namespace WordliClient.Logic
+﻿namespace WordleClient.Logic
 {
     public enum LetterState
     {
